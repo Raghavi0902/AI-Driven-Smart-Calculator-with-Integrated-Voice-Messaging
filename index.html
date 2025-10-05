@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 AI-Driven Smart Calculator with Integrated Voice Messaging</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>🤖 AI-Driven Smart Calculator with Integrated Voice Messaging</h1>
+            <p class="subtitle">Real Voice Recognition • Smart Processing • Instant Results</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="calculator">Calculator</button>
+            <button class="tab-btn" data-tab="history">History</button>
+            <button class="tab-btn" data-tab="analytics">Analytics</button>
+            <button class="tab-btn" data-tab="settings">Settings</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Calculator Tab -->
+            <div id="calculator-tab" class="tab-content active">
+                <div class="calculator-grid">
+                    <!-- Voice Input Section -->
+                    <div class="voice-input-section">
+                        <div class="voice-controls">
+                            <button id="voice-btn" class="voice-button">
+                                <span class="voice-icon">🎤</span>
+                                <span class="voice-text">START LISTENING</span>
+                            </button>
+                            <div id="recording-indicator" class="recording-indicator hidden">
+                                <div class="pulse-dot"></div>
+                                <span>Recording...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="transcript-area">
+                            <h3>Live Transcript:</h3>
+                            <div id="transcript" class="transcript-display">Ready for voice input...</div>
+                        </div>
+
+                        <div class="voice-status">
+                            <div class="status-item">
+                                <span class="status-label">Microphone:</span>
+                                <span id="mic-status" class="status status--info">Ready</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Recognition:</span>
+                                <span id="recognition-status" class="status status--info">Standby</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Section -->
+                    <div class="result-section">
+                        <h3>Calculation Result:</h3>
+                        <div id="result-display" class="result-display">No calculation yet</div>
+                        <div class="result-actions">
+                            <button id="clear-result" class="btn btn--secondary">Clear Result</button>
+                            <button id="copy-result" class="btn btn--outline">Copy Result</button>
+                        </div>
+                    </div>
+
+                    <!-- Recent History -->
+                    <div class="recent-history">
+                        <h3>Recent Calculations:</h3>
+                        <div id="recent-calculations" class="recent-list">
+                            No recent calculations
+                        </div>
+                    </div>
+
+                    <!-- Voice Commands Examples -->
+                    <div class="examples-panel">
+                        <h3>Voice Commands Examples:</h3>
+                        <div id="voice-examples" class="examples-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history-tab" class="tab-content">
+                <div class="history-controls">
+                    <div class="filter-controls">
+                        <select id="date-filter" class="form-control">
+                            <option value="all">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                        <select id="operation-filter" class="form-control">
+                            <option value="all">All Operations</option>
+                            <option value="Addition">Addition</option>
+                            <option value="Subtraction">Subtraction</option>
+                            <option value="Multiplication">Multiplication</option>
+                            <option value="Division">Division</option>
+                            <option value="Powers">Powers</option>
+                            <option value="Functions">Functions</option>
+                            <option value="Percentages">Percentages</option>
+                        </select>
+                        <input type="text" id="search-filter" class="form-control" placeholder="Search calculations...">
+                    </div>
+                    <div class="action-controls">
+                        <button id="refresh-history" class="btn btn--secondary">Refresh</button>
+                        <button id="export-history" class="btn btn--primary">Export CSV</button>
+                        <button id="clear-history" class="btn btn--outline">Clear History</button>
+                    </div>
+                </div>
+                
+                <div class="history-status">
+                    <span id="history-count">Total: 0 records</span>
+                </div>
+                
+                <div class="history-table-container">
+                    <table id="history-table" class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Expression</th>
+                                <th>Result</th>
+                                <th>Operation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics-tab" class="tab-content">
+                <div class="analytics-grid">
+                    <div class="stat-card">
+                        <h3>Total Calculations</h3>
+                        <div id="total-calculations" class="stat-number">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Most Used Operation</h3>
+                        <div id="popular-operation" class="stat-text">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Success Rate</h3>
+                        <div id="success-rate" class="stat-number">100%</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Today's Count</h3>
+                        <div id="today-calculations" class="stat-number">0</div>
+                    </div>
+                    
+                    <div class="operation-breakdown">
+                        <h3>Operation Breakdown</h3>
+                        <div id="operation-chart" class="chart-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-tab" class="tab-content">
+                <div class="settings-sections">
+                    <div class="settings-section">
+                        <h3>Voice Recognition Settings</h3>
+                        <div class="setting-item">
+                            <label class="form-label">Recognition Language:</label>
+                            <select id="lang-select" class="form-control">
+                                <option value="en-US">English (US)</option>
+                                <option value="en-GB">English (UK)</option>
+                                <option value="en-AU">English (Australia)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label class="form-label">Continuous Listening:</label>
+                            <input type="checkbox" id="continuous-mode" checked>
+                            <span>Enable continuous recognition</span>
+                        </div>
+                        <div class="setting-item">
+                            <label class="form-label">Auto Process Results:</label>
+                            <input type="checkbox" id="auto-process" checked>
+                            <span>Process calculations automatically</span>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3>Display Settings</h3>
+                        <div class="setting-item">
+                            <label class="form-label">Number Format:</label>
+                            <select id="number-format" class="form-control">
+                                <option value="standard">Standard</option>
+                                <option value="scientific">Scientific</option>
+                                <option value="engineering">Engineering</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label class="form-label">Decimal Places:</label>
+                            <select id="decimal-places" class="form-control">
+                                <option value="2">2 places</option>
+                                <option value="4" selected>4 places</option>
+                                <option value="6">6 places</option>
+                                <option value="auto">Auto</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3>System Information</h3>
+                        <div class="setting-info">
+                            <p><strong>Browser Support:</strong> <span id="browser-support">Checking...</span></p>
+                            <p><strong>Microphone Access:</strong> <span id="mic-access">Not requested</span></p>
+                            <p><strong>Recognition Engine:</strong> <span id="recognition-engine">Web Speech API</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+            <div class="status-item">
+                <span class="status-label">Voice:</span>
+                <span id="voice-status" class="status status--info">Ready</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Calculations:</span>
+                <span id="calc-count">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Session:</span>
+                <span id="session-time">00:00</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Time:</span>
+                <span id="live-time">--:--</span>
+            </div>
+        </footer>
+
+        <!-- Notification Container -->
+        <div id="notification-container" class="notification-container"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
